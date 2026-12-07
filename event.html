@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Event Registration and Feedback System</title>
+<style>
+body {
+font-family: Arial;
+background-color: #eaf2f8;
+text-align: center;
+}
+h1 {
+color: darkblue;
+}
+.container {
+background-color: white;
+width: 500px;
+margin: 25px auto;
+padding: 20px;
+border-radius: 10px;
+box-shadow: 0px 0px 10px gray;
+}
+h2 {
+color: darkblue;
+}
+h3 {
+color: #333;
+text-align: left;
+}
+input, select, textarea {
+
+width: 90%;
+padding: 10px;
+margin: 8px;
+border: 1px solid gray;
+border-radius: 5px;
+box-sizing: border-box;
+}
+button {
+background-color: darkblue;
+color: white;
+padding: 12px 25px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 15px;
+}
+button:hover {
+background-color: blue;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+}
+th, td {
+border: 1px solid gray;
+padding: 12px;
+}
+th {
+background-color: darkblue;
+color: white;
+}
+p {
+color: green;
+font-weight: bold;
+}
+</style>
+</head>
+<body>
+<h1>ONLINE EVENT REGISTRATION PORTAL</h1>
+
+<div class="container">
+<h2>Event Registration Form</h2>
+<form onsubmit="register(event)">
+<h3>Student Details</h3>
+<input type="text" id="name"
+placeholder="Enter Your Name" required>
+<input type="email" id="email"
+placeholder="Enter Your Email" required>
+<input type="tel" id="phone"
+placeholder="Enter 10 Digit Phone Number"
+pattern="[0-9]{10}" required>
+<h3>Select Event</h3>
+<select id="event" required>
+<option value="">Select Event</option>
+<option value="Web Development">
+Web Development
+</option>
+<option value="AI Workshop">
+AI Workshop
+</option>
+<option value="Technical Quiz">
+Technical Quiz
+</option>
+</select>
+<br><br>
+<button type="submit">Register</button>
+</form>
+<p id="message"></p>
+</div>
+
+<div class="container">
+<h2>Event Schedule</h2>
+<table>
+<tr>
+<th>Event</th>
+<th>Time</th>
+<th>Venue</th>
+</tr>
+<tr>
+<td>Web Development</td>
+<td>10:00 AM</td>
+<td>Lab 1</td>
+</tr>
+<tr>
+<td>AI Workshop</td>
+<td>11:00 AM</td>
+<td>Auditorium</td>
+</tr>
+<tr>
+<td>Technical Quiz</td>
+<td>2:00 PM</td>
+<td>Seminar Hall</td>
+</tr>
+</table>
+</div>
+
+<div class="container">
+<h2>Event Feedback Form</h2>
+<form onsubmit="feedback(event)">
+<h3>Student Details</h3>
+<input type="text" id="feedbackName"
+placeholder="Enter Your Name" required>
+<h3>Select Event for Feedback</h3>
+
+<select id="feedbackEvent" required>
+<option value="">Select Event</option>
+<option value="Web Development">
+Web Development
+</option>
+<option value="AI Workshop">
+AI Workshop
+</option>
+<option value="Technical Quiz">
+Technical Quiz
+</option>
+</select>
+<h3>Rate the Event</h3>
+<select id="rating" required>
+<option value="">Select Rating</option>
+<option value="Excellent">Excellent</option>
+<option value="Good">Good</option>
+<option value="Average">Average</option>
+<option value="Poor">Poor</option>
+</select>
+<textarea id="comments"
+placeholder="Enter Your Feedback"
+rows="4" required></textarea>
+<br><br>
+<button type="submit">Submit Feedback</button>
+</form>
+<p id="feedbackMessage"></p>
+</div>
+
+<script>
+// Registration Function
+function register(event) {
+event.preventDefault();
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let phone = document.getElementById("phone").value;
+let eventName = document.getElementById("event").value;
+document.getElementById("message").innerHTML =
+"Registration Successful!<br>" +
+"Welcome " + name + "<br>" +
+"Selected Event: " + eventName;
+}
+
+function feedback(event) {
+event.preventDefault();
+let name = document.getElementById("feedbackName").value;
+let eventName = document.getElementById("feedbackEvent").value;
+let rating = document.getElementById("rating").value;
+let comments = document.getElementById("comments").value;
+document.getElementById("feedbackMessage").innerHTML =
+"Thank You, " + name + "!<br>" +
+"Event: " + eventName + "<br>" +
+"Rating: " + rating + "<br>" +
+"Feedback: " + comments + "<br>" +
+"Feedback Submitted Successfully.";
+}
+</script>
+
+</body>
+</html>
